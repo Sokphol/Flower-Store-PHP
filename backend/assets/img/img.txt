@@ -1,0 +1,2 @@
+"<?php echo htmlspecialchars($p['image'] ?? 'assets/img/img-9.jpg'); ?>"
+./assets/img/img-9.jpg

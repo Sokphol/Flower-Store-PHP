@@ -1,0 +1,383 @@
+<?php
+include_once('./database/db_config.php');
+
+// Get total cart quantity
+$cart_quantity = 0;
+if (!empty($_SESSION['customer_id'])) {
+    $customer_id = (int)$_SESSION['customer_id'];
+    $stmt = $conn->prepare("SELECT SUM(quantity) AS total_qty FROM cartitems ci 
+                            INNER JOIN cart c ON ci.cart_id = c.cart_id
+                            WHERE c.customer_id=? AND LOWER(c.cart_status)='active'");
+    $stmt->bind_param("i", $customer_id);
+    $stmt->execute();
+    $res = $stmt->get_result();
+    $row = $res->fetch_assoc();
+    $cart_quantity = (int)($row['total_qty'] ?? 0);
+} else {
+    $guestCartCookie = isset($_COOKIE['guest_cart']) ? json_decode($_COOKIE['guest_cart'], true) : [];
+    if (is_array($guestCartCookie)) {
+        $cart_quantity = array_sum($guestCartCookie);
+    }
+}
+?>
+
+
+<!-- ===== Header Section ===== -->
+<style>
+/* ===== Header Icons & Profile Styling ===== */
+.icons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /* spacing between icons */
+}
+
+.icons a {
+    font-size: 3rem;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    text-align: center;
+    line-height: 1;
+}
+
+.icons a:hover {
+    color: var(--pink);
+}
+
+.cart-icon {
+    position: relative;
+    display: inline-block;
+    font-size: 2rem; /* icon size */
+    color: #333; /* cart color */
+}
+
+#cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: red;
+    color: white;
+    font-size: 1rem;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: bold;
+    box-shadow: 0 0 2px rgba(0,0,0,0.3);
+}
+
+
+/* Profile image */
+.profile-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-link {
+    display: inline-block;
+}
+
+.profile-img1 {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;   /* circular */
+    object-fit: cover;    /* fill the circle */
+    border: 2px solid #fff;
+    box-shadow: 0 0 4px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-img1:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 6px rgba(0,0,0,0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .icons a,
+    .profile-img {
+        width: 32px;
+        height: 32px;
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 450px) {
+    .icons a,
+    .profile-img {
+        width: 28px;
+        height: 28px;
+        font-size: 2rem;
+    }
+}
+</style>
+
+<input type="checkbox" name="" id="toggler">
+<label for="toggler" class="fas fa-bars"></label>
+
+<a href="index.php" class="logo">FlowerFusion<span>.</span></a>
+
+<nav class="navbar">
+    <a href="index.php">Home</a>
+    <a href="index.php?product=product">Products</a>
+    <a href="index.php?popular=popular">Popular</a>
+    <a href="index.php?about=about">About Us</a>
+    <a href="index.php?contact=contact">Contact</a>
+    
+</nav>
+
+<div class="icons">
+    <a href="index.php?favorite=favorite" class="fas fa-heart" title="Favorites"></a>
+
+    <a href="index.php?bucket=bucket" class="cart-icon" title="Shopping Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <?php if($cart_quantity > 0): ?>
+            <span id="cart-badge"><?= $cart_quantity ?></span>
+        <?php endif; ?>
+    </a>
+
+    <?php if (!empty($_SESSION['customer_id'])): ?>
+        <a href="index.php?profile=profile">
+            <img src="assets/images/profile.jpg" class="profile-img1" width="36" height="36" alt="Profile">
+        </a>
+    <?php else: ?>
+        <a href="index.php?login=login" class="fas fa-user" title="User Account"></a>
+    <?php endif; ?>
+</div>
+
+
+
+==============
+
+
+<?php
+
+include_once('./database/db_config.php'); // Database connection
+
+// Redirect to login page if user not logged in
+if (empty($_SESSION['customer_id'])) {
+    header("Location: index.php?login=login");
+    exit();
+}
+
+// Fetch user data from database (include role!)
+$customer_id = $_SESSION['customer_id'];
+$stmt = $conn->prepare("SELECT customer_name, customer_email, customer_phone, customer_address, role 
+                        FROM customers 
+                        WHERE customer_id = ?");
+$stmt->bind_param("i", $customer_id);
+$stmt->execute();
+$result = $stmt->get_result();
+$user = $result->fetch_assoc();
+$stmt->close();
+$conn->close();
+
+
+?>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile - <?php echo htmlspecialchars($user['customer_name']); ?></title>
+<style>
+:root { 
+  --pink: #ff4b86; 
+  --pink-dark: #e84393;
+  --blue1: #4b79ff;
+  --blue2: #283eaf;
+  --white: #fff; 
+  --gray: #666; 
+  --text-dark: #333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Verdana', sans-serif;
+}
+
+body {
+  background: #f8f8f8;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.profile-page {
+  margin-top: 80px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.profile-card1 {
+  max-width: 420px;
+  width: 100%;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-card1::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: linear-gradient(135deg, var(--pink), #ff758c);
+  border-radius: 20px 20px 0 0;
+}
+
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--white);
+  object-fit: cover;
+  margin-top: 70px;
+  z-index: 2;
+  position: relative;
+}
+
+.profile-card1 h2 {
+  font-size: 1.8rem;
+  margin-top: 1rem;
+  color: var(--text-dark);
+}
+
+.profile-card1 p {
+  color: var(--gray);
+  margin-top: 0.4rem;
+  font-size: 1.1rem;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 1.5rem;
+}
+
+.stats div {
+  text-align: center;
+}
+
+.stats div h3 {
+  font-size: 1.4rem;
+  color: var(--text-dark);
+  margin-bottom: 0.2rem;
+}
+
+.stats div span {
+  font-size: 0.95rem;
+  color: var(--gray);
+}
+
+/* ===== Buttons ===== */
+.btn-logout, .btn-dashboard {
+  margin-top: 1.2rem;
+  padding: 0.8rem 2rem;
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-logout {
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+}
+
+.btn-logout:hover {
+  opacity: 0.9;
+}
+
+.btn-dashboard {
+  background: linear-gradient(135deg, var(--blue1), var(--blue2));
+}
+
+.btn-dashboard:hover {
+  opacity: 0.9;
+}
+
+@media(max-width:480px) {
+  .profile-card1 {
+    margin: 20px;
+    padding: 1.5rem;
+  }
+  .profile-img {
+    width: 100px;
+    height: 100px;
+    margin-top: 60px;
+  }
+  .stats div h3 {
+    font-size: 1.2rem;
+  }
+  .stats div span {
+    font-size: 0.85rem;
+  }
+  .btn-logout, .btn-dashboard {
+    font-size: 1rem;
+    padding: 0.6rem 1.2rem;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="profile-page">
+    <div class="profile-card1">
+        <img src="<?php echo $profile_image; ?>" alt="Profile Image" class="profile-img">
+        <h2><?php echo htmlspecialchars($user['customer_name']); ?></h2>
+        <p>Email: <?php echo htmlspecialchars($user['customer_email']); ?></p>
+        <p>Phone: <?php echo htmlspecialchars($user['customer_phone'] ?? 'N/A'); ?></p>
+        <p>Address: <?php echo htmlspecialchars($user['customer_address'] ?? 'N/A'); ?></p>
+
+        <div class="stats">
+            <div>
+                <h3>65</h3>
+                <span>Friends</span>
+            </div>
+            <div>
+                <h3>20</h3>
+                <span>Photos</span>
+            </div>
+            <div>
+                <h3>21</h3>
+                <span>Comments</span>
+            </div>
+        </div>
+                    <?php if ($user['role'] === 'admin'): ?>
+                <a href="backend/index.php?dashboard=dashboard" target="_blank" class="btn-dashboard">Goto Dashboard</a>
+            <?php endif; ?>
+
+            <a href="logout.php" class="btn-logout">Logout</a>
+
+
+    </div>
+</div>
+
+</body>
+</html>

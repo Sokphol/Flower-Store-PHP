@@ -1,0 +1,140 @@
+.login-page {
+  background: #f4f8f9;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ===== Main container ===== */
+.wrapper {
+  background: #fff;
+  width: 900px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: row;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* ===== Left panel ===== */
+.form-box {
+  flex: 1 1 50%;
+  padding: 40px 50px;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e5e5e5;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #666;
+  transition: color 0.3s, border-color 0.3s;
+  border-bottom: 3px solid transparent;
+}
+.tab.active {
+  color: #e84393;
+  border-bottom: 3px solid #e84393;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.input-group input:focus {
+  border-color: #e84393;
+  outline: none;
+}
+
+.forgot {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #e84393;
+  text-decoration: none;
+}
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* .btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: #e84393;
+  color: #fff;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn:hover {
+  background: #e84393;
+} */
+
+/* ===== Right panel ===== */
+.image-box {
+  flex: 1 1 50%;
+  background: linear-gradient(135deg, #a2e6da, #d7f3f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.image-box img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0; /* remove small radius for full-bleed look */
+}
+
+/* ===== Responsive ===== */
+
+/* Tablets: stack form and image vertically */
+@media (max-width: 900px) {
+  .wrapper {
+    flex-direction: column;
+    width: 95%;
+    max-width: 600px;
+  }
+  .form-box {
+    padding: 30px 25px;
+  }
+  .image-box {
+    order: -1; /* put image on top if you like */
+    min-height: 250px; /* give some height so bg/image is visible */
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .tab {
+    font-size: 16px;
+  }
+  .input-group input {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .btn {
+    font-size: 15px;
+    padding: 12px;
+  }
+  .image-box {
+    min-height: 180px;
+  }
+}

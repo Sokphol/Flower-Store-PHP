@@ -1,0 +1,143 @@
+/* Root variables */
+:root {
+  --primary-color: #e84393;
+  --text-color: #333;
+  --subtext-color: #555;
+  --bg-light: #f9f9f9;
+  --bg-section: #ffffff;
+}
+
+/* About Us Section */
+.about-new {
+  padding: 4rem 9%;
+  background-color: #ffffff;
+  margin-top: 100px;
+}
+
+/* Section Heading */
+.about-new-heading {
+  text-align: center;
+  font-size: 4rem;
+  color: var(--text-color);
+  margin-bottom: 4rem;
+}
+
+.about-new-heading span {
+  color: var(--primary-color);
+}
+
+/* Row layout: image left, text right */
+.about-new-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+/* Image container */
+.about-new-image {
+  flex: 1 1 40rem;
+  position: relative;
+}
+
+.about-new-image img {
+  width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.about-new-image:hover img {
+  transform: scale(1.05);
+}
+
+/* Image title overlay */
+.about-new-image-title {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.5rem 1rem;
+  font-size: 2rem;
+  border-radius: 0.5rem;
+}
+
+/* Text content */
+.about-new-content {
+  flex: 1 1 40rem;
+}
+
+.about-new-content h3 {
+  font-size: 2.5rem;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+
+.about-new-content p {
+  font-size: 1.5rem;
+  color: var(--subtext-color);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+/* Flower Source Section Background */
+.about-new-row:nth-child(2) {
+  background-color: var(--bg-section);
+  padding: 2rem;
+  border-radius: 1rem;
+}
+
+/* Map styling */
+.about-new-map {
+  width: 100%;
+  height: 300px;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+  .about-new-heading {
+    font-size: 3.2rem;
+  }
+  .about-new-content h3 {
+    font-size: 2rem;
+  }
+  .about-new-content p {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-new-row {
+    flex-direction: column;
+    text-align: center;
+  }
+  .about-new-image-title {
+    position: static;
+    background: none;
+    color: var(--text-color);
+    margin-top: 1rem;
+  }
+  .about-new-map {
+    height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-new-heading {
+    font-size: 2.5rem;
+  }
+  .about-new-content h3 {
+    font-size: 1.8rem;
+  }
+  .about-new-content p {
+    font-size: 1.3rem;
+  }
+  .about-new-map {
+    height: 200px;
+  }
+}

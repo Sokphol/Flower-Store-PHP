@@ -1,0 +1,82 @@
+/* File: assets/css/checkout-success.css */
+body {
+  font-family: "Helvetica", Arial, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 0;
+}
+
+.container-checkout-success {
+  width: 80%;
+  margin: 50px auto;
+  text-align: center;
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-top: 150px;
+}
+
+.thx {
+  color: #e84393;
+}
+
+.order-info,
+.customer-info,
+.items-table-a {
+  margin-top: 20px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.items-table-a table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.items-table th,
+.items-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+}
+
+.items-table th {
+  background: #f2f2f2;
+}
+
+.total {
+  text-align: right;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.submit {
+  background: #e84393;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #d63084;
+}
+
+.continue {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 20px;
+  color: #333;
+  border: 1px solid #333;
+  padding: 10px 15px;
+  border-radius: 5px;
+}
+
+.continue:hover {
+  background: #333;
+  color: #fff;
+}
